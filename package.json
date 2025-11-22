@@ -1,0 +1,30 @@
+{
+  "name": "tube-joints",
+  "version": "0.1.0",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "postinstall": "cd renderer && npm install",
+    "dev": "concurrently \"cd renderer && npm run dev\" \"wait-on http://localhost:5173 && electron .\"",
+    "build:web": "cd renderer && npm run build",
+    "build:electron": "npm run build:web && electron-builder",
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "concurrently": "^7.6.0",
+    "electron": "^26.0.0",
+    "electron-builder": "^23.6.0",
+    "wait-on": "^7.0.1"
+  },
+  "build": {
+    "appId": "com.akshita.tubejoints",
+    "files": [
+      "electron/**/*",
+      "renderer/dist/**"
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  }
+}
+

@@ -1,0 +1,24 @@
+# Node
+# Node dependencies
+node_modules/
+
+# Build outputs
+dist/
+renderer/dist/
+out/
+build/
+win-unpacked/
+
+# Executables & binaries
+*.exe
+*.dll
+
+# Electron binaries
+electron/dist/
+
+# Environment variables
+.env
+
+# System files
+.vscode/
+.DS_Store
